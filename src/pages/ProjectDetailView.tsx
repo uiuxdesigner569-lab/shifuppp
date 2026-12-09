@@ -52,6 +52,8 @@ export interface ProjectDetailModel {
   brandColor?: string;
   image: string;
   gallery: string[];
+  /** Optional walkthrough video; it goes into the gallery folder as the first sheet. */
+  video?: { src: string; poster?: string };
   challenge: string;
   /** Rendered directly under the challenge. */
   solution?: string;
@@ -167,14 +169,29 @@ function Lightbox({
         <ChevronBack size={32} />
       </button>
 
-      <img
-        ref={imgRef}
-        src={images[idx]}
-        alt=""
-        className="max-w-[88vw] max-h-[82vh] object-contain rounded-2xl"
-        style={{ boxShadow: `0 0 100px ${color}25` }}
-        onClick={(e) => e.stopPropagation()}
-      />
+      {/\.mp4($|\?)/i.test(images[idx]) ? (
+        <video
+          ref={imgRef as unknown as React.RefObject<HTMLVideoElement>}
+          key={images[idx]}
+          src={images[idx]}
+          className="max-w-[88vw] max-h-[82vh] object-contain rounded-2xl"
+          style={{ boxShadow: `0 0 100px ${color}25` }}
+          onClick={(e) => e.stopPropagation()}
+          autoPlay
+          controls
+          loop
+          playsInline
+        />
+      ) : (
+        <img
+          ref={imgRef}
+          src={images[idx]}
+          alt=""
+          className="max-w-[88vw] max-h-[82vh] object-contain rounded-2xl"
+          style={{ boxShadow: `0 0 100px ${color}25` }}
+          onClick={(e) => e.stopPropagation()}
+        />
+      )}
 
       <button
         onClick={(e) => {
@@ -230,6 +247,10 @@ export function ProjectDetailView({ project }: { project: ProjectDetailModel }) 
 
   // The editorial gallery shows exactly four images.
   const galleryImages = project.gallery.slice(0, 4);
+  // The folder holds four sheets: the walkthrough video first when there is one, then the pictures.
+  const folderSheets = project.video
+    ? [{ src: project.video.src, poster: project.video.poster ?? project.image, video: true }, ...galleryImages.slice(0, 3).map((src) => ({ src, poster: src, video: false }))]
+    : galleryImages.map((src) => ({ src, poster: src, video: false }));
 
 
 
@@ -606,7 +627,7 @@ export function ProjectDetailView({ project }: { project: ProjectDetailModel }) 
       )}
 
       {/* ── 04 · PROJECT GALLERY ── */}
-      {galleryImages.length > 0 && (
+      {folderSheets.length > 0 && (
         <section className="py-24 md:py-32">
           <div className="container mx-auto mb-4 px-6 md:px-12 lg:px-20">
             <Eyebrow color={project.color}>{t.projectDetail.galleryEyebrow}</Eyebrow>
@@ -619,8 +640,9 @@ export function ProjectDetailView({ project }: { project: ProjectDetailModel }) 
               line={[project.category, project.year].filter(Boolean).join(" · ")}
               footer={t.projectDetail.galleryFile}
               wordmark="Shift Up"
-              sheets={galleryImages.map((image, i) => ({
-                image,
+              sheets={folderSheets.map((sheet, i) => ({
+                image: sheet.poster,
+                video: sheet.video ? sheet.src : undefined,
                 alt: `${project.name} ${i + 1}`,
                 code: String(i + 1).padStart(2, "0"),
                 title: project.name,
@@ -874,7 +896,7 @@ export function ProjectDetailView({ project }: { project: ProjectDetailModel }) 
       {/* ── LIGHTBOX ── */}
       {lightboxIdx !== null && (
         <Lightbox
-          images={galleryImages}
+          images={folderSheets.map((sheet) => sheet.src)}
           startIndex={lightboxIdx}
           color={project.color}
           onClose={() => setLightboxIdx(null)}

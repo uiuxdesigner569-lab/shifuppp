@@ -59,6 +59,11 @@ const GALLERY_IMAGES: Record<string, string[]> = {
   ],
 };
 
+// ── Per-project walkthrough videos ───────────────────────────────────────────
+const PROJECT_VIDEOS: Record<string, { src: string; poster?: string }> = {
+  sigma: { src: "/media/projects/sigma/sigma-walkthrough.mp4", poster: "/media/projects/sigma/sigma-walkthrough-poster.jpg" },
+};
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
@@ -97,6 +102,7 @@ export default function ProjectDetail() {
     color: project.color,
     image: HERO_COVERS[project.id] ?? project.image,
     gallery: GALLERY_IMAGES[project.id] ?? [],
+    video: PROJECT_VIDEOS[project.id],
     challenge: study.challenge,
     solution: linked?.solution,
     features: linked?.features,
