@@ -49,12 +49,13 @@ const GALLERY_IMAGES: Record<string, string[]> = {
     "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400&q=85&fit=crop",
     "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1400&q=85&fit=crop",
   ],
+  // Sigma's own design shots (app, dashboard and notes), made from the Figma files.
   sigma: [
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&q=85&fit=crop",
-    "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1400&q=85&fit=crop",
-    "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1400&q=85&fit=crop",
-    "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1400&q=85&fit=crop",
-    "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=1400&q=85&fit=crop",
+    "/media/projects/sigma/sigma-01.jpg",
+    "/media/projects/sigma/sigma-02.jpg",
+    "/media/projects/sigma/sigma-03.jpg",
+    "/media/projects/sigma/sigma-04.jpg",
+    "/media/projects/sigma/sigma-05.jpg",
   ],
 };
 
